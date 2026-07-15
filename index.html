@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="X Protocol Studio - Premium next-generation web design & digital experiences. Re-imagining outdated web portfolios into high-performance digital art. Founded by Pranay & Pritam Pardeshi.">
+    <meta name="keywords" content="web design, 3D web development, portfolio, X Protocol, Pranay Pardeshi, Pritam Pardeshi, glassmorphism website, liquid glass UI">
+    <meta name="author" content="X Protocol Studio">
+    
+    <!-- Open Graph / Social Media Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://xprotocol.vercel.app/">
+    <meta property="og:title" content="X Protocol Studio | Interactive 3D Digital Craftsmanship">
+    <meta property="og:description" content="Premium next-generation web design & digital experiences. Combining physics, mathematics, and high-performance WebGL to craft luxury digital art.">
+    <meta property="og:image" content="assets/images/hero_illustration.jpg">
+
+    <!-- Twitter Card Meta -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://xprotocol.vercel.app/">
+    <meta property="twitter:title" content="X Protocol Studio | Interactive 3D Digital Craftsmanship">
+    <meta property="twitter:description" content="Premium next-generation web design & digital experiences. Combining physics, mathematics, and high-performance WebGL to craft luxury digital art.">
+    <meta property="twitter:image" content="assets/images/hero_illustration.jpg">
+
+    <!-- Favicon (Dynamic Inline SVG) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23000000'/%3E%3Cpath d='M30,25 L70,75 M70,25 L30,75' stroke='%23ffffff' stroke-width='14' stroke-linecap='round'/%3E%3C/svg%3E">
+    
+    <title>X PROTOCOL STUDIO | Interactive 3D Digital Craftsmanship</title>
+    
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+ 
+    <!-- Cinematic Noise Grain Overlay -->
+    <div id="noise-overlay"></div>
+
+    <!-- 3D WebGL Canvas for Metallic X Logo -->
+    <div id="canvas-container">
+        <canvas id="webgl-canvas"></canvas>
+    </div>
+
+    <!-- Liquid Glass Floating Blobs (Background Visuals) -->
+    <div class="liquid-blob-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Entrance Loader & Intro Reveal -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <div class="loader-logo-frame">
+                <span class="loading-label">INITIALIZING CONSOLE</span>
+                <div class="loading-bar-wrapper">
+                    <div class="loading-bar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header id="main-header">
+        <div class="container navbar">
+            <a href="#" class="logo-container" id="nav-logo">
+                <span class="logo-text">X<span class="muted-text"> PROTOCOL</span></span>
+            </a>
+            <nav id="navbar-links">
+                <a href="#hero" class="nav-link active">Index</a>
+                <a href="#about" class="nav-link">Craft</a>
+                <a href="#work" class="nav-link">Folio</a>
+                <a href="#pricing" class="nav-link">Estimate</a>
+                <a href="#contact" class="btn btn-secondary nav-cta">Connect</a>
+            </nav>
+            <button class="mobile-nav-toggle" id="mobile-toggle" aria-label="Toggle navigation">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Scroll Container -->
+    <main>
+        
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-tagline">WE BUILD THE FUTURE PROTOCOL</div>
+                    <h1 class="hero-title">High-End Web<br>Craftsmanship.</h1>
+                    <p class="hero-desc">
+                        Converting static interfaces into dynamic, liquid glass digital portfolios. Engineered by high-school students, designed for the world.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#about" class="btn btn-primary">Discover the Craft</a>
+                        <a href="#contact" class="btn btn-outline">Initiate Project</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="scroll-down-hint">
+                <span class="hint-text">Scroll to Rotate & Transform</span>
+                <div class="hint-line"></div>
+            </div>
+        </section>
+
+        <!-- About/Agency/Brothers Section -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-text-side">
+                        <span class="section-badge">THE ARCHITECTS</span>
+                        <h2 class="section-title">Pranay & Pritam</h2>
+                        <p class="section-paragraph">
+                            We are two brothers in our 12th standard, preparing for the JEE (Joint Entrance Exam) in India. Driven by a passion for graphics, engineering, and web development, we founded <strong>X Protocol Studio</strong>.
+                        </p>
+                        <p class="section-paragraph">
+                            Our architecture is focused on minimalism, high performance, and real-time interactive graphics. We combine academic mathematics and physics principles with cutting-edge UI engineering to create digital artwork.
+                        </p>
+                        
+                        <div class="brother-specs">
+                            <div class="spec-card glass-card">
+                                <h3>Pranay Pardeshi</h3>
+                                <span class="spec-role">Technical Lead / Developer</span>
+                                <p>Specializes in 3D physics, mathematical animations, and performance architectures.</p>
+                            </div>
+                            <div class="spec-card glass-card">
+                                <h3>Pritam Pardeshi</h3>
+                                <span class="spec-role">UI Designer / Creative Dir</span>
+                                <p>Specializes in grid layouts, typography, glassmorphism styling, and liquid renders.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-visual-side">
+                        <div class="timeline-glass-box glass-card">
+                            <h3 class="box-headline">Operational Cycle</h3>
+                            <div class="hustle-timeline">
+                                <div class="timeline-step">
+                                    <span class="step-hour">06:00 - 14:00</span>
+                                    <h4>JEE Physics & Mathematics Prep</h4>
+                                    <p>Solving complex mechanics and calculus equations.</p>
+                                </div>
+                                <div class="timeline-step">
+                                    <span class="step-hour">15:00 - 19:00</span>
+                                    <h4>High School Academic Labs</h4>
+                                    <p>Fulfilling board exam standards and scientific experiments.</p>
+                                </div>
+                                <div class="timeline-step">
+                                    <span class="step-hour">20:00 - 01:00</span>
+                                    <h4>Interactive Web Engineering</h4>
+                                    <p>Designing, coding, and building unique 3D experiences for clients.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services / Craft Section -->
+        <section id="services" class="services-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">SERVICES</span>
+                    <h2 class="section-title">Liquid Glass Suite</h2>
+                    <p class="section-desc">Hand-crafted digital portals that elevate brands into elite spaces.</p>
+                </div>
+                
+                <div class="services-row">
+                    <div class="service-item glass-card">
+                        <div class="card-num">01/</div>
+                        <h3>Old-to-New Redesigns</h3>
+                        <p>We rebuild outdated, standard layouts into beautiful, modern portfolios that react to user interaction.</p>
+                    </div>
+                    <div class="service-item glass-card">
+                        <div class="card-num">02/</div>
+                        <h3>3D & Interactive Web</h3>
+                        <p>Creating immersive experiences using WebGL, Three.js, and smooth scroll interpolations for premium feel.</p>
+                    </div>
+                    <div class="service-item glass-card">
+                        <div class="card-num">03/</div>
+                        <h3>Speed & SEO Engineering</h3>
+                        <p>Optimizing web vitals to load complex 3D graphics in under 1.5 seconds, ensuring high rankings and conversions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Showcase -->
+        <section id="work" class="work-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">CREATIVE FOLIO</span>
+                    <h2 class="section-title">Concept Systems</h2>
+                </div>
+                
+                <div class="work-gallery">
+                    <div class="work-item glass-card">
+                        <div class="work-visual" style="background: linear-gradient(135deg, #090909, #1a1a1a);">
+                            <div class="mock-globe"></div>
+                        </div>
+                        <div class="work-info">
+                            <span class="work-cat">3D WebGL Portal</span>
+                            <h3>Aero Dynamics Concept</h3>
+                        </div>
+                    </div>
+                    <div class="work-item glass-card">
+                        <div class="work-visual" style="background: linear-gradient(135deg, #111111, #222222);">
+                            <div class="mock-fluid"></div>
+                        </div>
+                        <div class="work-info">
+                            <span class="work-cat">Liquid Glass UI</span>
+                            <h3>Synapse CRM Interface</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Estimator Section -->
+        <section id="pricing" class="pricing-section">
+            <div class="container">
+                <div class="estimator-wrapper glass-card">
+                    <div class="estimator-header">
+                        <h2>Calculate Development Protocol</h2>
+                        <p>Define your project parameters to get an instant cost and timeline estimate.</p>
+                    </div>
+                    
+                    <div class="estimator-grid">
+                        <div class="estimator-inputs">
+                            <div class="input-block">
+                                <label>Project Scope</label>
+                                <div class="selector-pills">
+                                    <div class="pill active" data-type="redesign" data-price="500">Redesign</div>
+                                    <div class="pill" data-type="3d" data-price="900">3D Interactive</div>
+                                    <div class="pill" data-type="landing" data-price="350">Landing Page</div>
+                                </div>
+                            </div>
+                            
+                            <div class="input-block">
+                                <div class="block-label-row">
+                                    <label>Page/Screen count</label>
+                                    <span id="page-count-display">4 Pages</span>
+                                </div>
+                                <input type="range" id="page-slider" min="1" max="15" value="4">
+                            </div>
+                            
+                            <div class="input-block">
+                                <label>Advanced Integrations</label>
+                                <div class="cb-list">
+                                    <label class="cb-label">
+                                        <input type="checkbox" id="cb-seo" value="150" checked>
+                                        <span class="cb-box"></span>
+                                        <span>Hyper-speed & SEO Optimizations</span>
+                                    </label>
+                                    <label class="cb-label">
+                                        <input type="checkbox" id="cb-liquid" value="200" checked>
+                                        <span class="cb-box"></span>
+                                        <span>Liquid Glass Refractions</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="estimator-sidebar">
+                            <div class="total-block">
+                                <span class="total-label">ESTIMATED PRICE</span>
+                                <div class="price-val-row">
+                                    <span class="curr">$</span>
+                                    <span id="estimated-cost">850</span>
+                                </div>
+                            </div>
+                            <div class="timeline-block">
+                                <span class="total-label">DELIVERY TIMELINE</span>
+                                <div class="time-val-row">
+                                    <span id="estimated-time">9-12</span>
+                                    <span class="unit">Days</span>
+                                </div>
+                            </div>
+                            <button id="btn-lock-proposal" class="btn btn-primary btn-block">Lock Estimate & Initiate</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container contact-grid">
+                <div class="contact-text">
+                    <span class="section-badge">INQUIRIES</span>
+                    <h2 class="section-title">Let's connect.</h2>
+                    <p class="contact-description">
+                        We build highly exclusive web designs. Let us know what you want to achieve, and we'll reply with a concept plan within 24 hours.
+                    </p>
+                    <div class="contact-details">
+                        <div class="detail-row">
+                            <i class="fa-regular fa-envelope"></i>
+                            <a href="mailto:hello@xprotocol.studio">hello@xprotocol.studio</a>
+                        </div>
+                        <div class="detail-row">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Pune, Maharashtra, India</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form-side">
+                    <form id="contact-form" class="glass-card">
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="form-name">Name</label>
+                                <input type="text" id="form-name" required placeholder="John Doe">
+                            </div>
+                            <div class="form-field">
+                                <label for="form-email">Email</label>
+                                <input type="email" id="form-email" required placeholder="john@example.com">
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label for="form-type">Project Protocol</label>
+                            <select id="form-type">
+                                <option value="redesign">Outdated Website Redesign</option>
+                                <option value="3d">3D Interactive Portfolio</option>
+                                <option value="landing">Single Landing Page</option>
+                                <option value="other">Bespoke Project</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="form-message">Brief Details</label>
+                            <textarea id="form-message" rows="5" required placeholder="What are your goals, current site link, or features you want to build?"></textarea>
+                        </div>
+                        <button type="submit" id="form-submit" class="btn btn-primary btn-block">Submit Brief</button>
+                        <div id="form-notification" class="notification hidden"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-row">
+            <p class="copyright">&copy; 2026 X Protocol Studio. All rights reserved.</p>
+            <p class="footer-tag">Preparing for JEE, Crafting for the Web.</p>
+        </div>
+    </footer>
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP for Smooth Scroll & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+    <!-- Custom Engine -->
+    <script src="script.js"></script>
+</body>
+</html>
