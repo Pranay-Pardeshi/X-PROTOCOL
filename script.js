@@ -380,9 +380,9 @@ function initEstimator() {
 
     if (!pageSlider || !costOutput) return;
 
-    let basePrice = 500;
+    let basePrice = 1800;
     let projectScopeLabel = 'Website Redesign';
-    let multiplier = 60; // cost per page
+    let multiplier = 700; // cost per page (INR)
 
     // Scope Pill click
     pills.forEach(pill => {
@@ -394,13 +394,13 @@ function initEstimator() {
             const type = pill.getAttribute('data-type');
 
             if (type === 'redesign') {
-                multiplier = 60;
+                multiplier = 700;
                 projectScopeLabel = 'Website Redesign';
             } else if (type === '3d') {
-                multiplier = 110;
+                multiplier = 1200;
                 projectScopeLabel = '3D Interactive Portfolio';
             } else {
-                multiplier = 40;
+                multiplier = 500;
                 projectScopeLabel = 'Single Landing Page';
             }
 
@@ -447,7 +447,8 @@ function initEstimator() {
         const totalDaysMin = baseDaysMin + extraDays;
         const totalDaysMax = baseDaysMax + extraDays;
 
-        costOutput.textContent = totalPrice;
+        const formattedPrice = totalPrice.toLocaleString('en-IN');
+        costOutput.textContent = formattedPrice;
         timeOutput.textContent = `${totalDaysMin}-${totalDaysMax}`;
 
         // Lock in button behavior
@@ -458,7 +459,7 @@ function initEstimator() {
             else contactSelect.value = 'landing';
 
             const addOnString = selectedAddons.length > 0 ? `\nAdd-ons: ${selectedAddons.join(', ')}` : '';
-            contactMessage.value = `Estimated Project Protocol:\n- Scope: ${projectScopeLabel}\n- Pages: ${pages} pages\n- Estimated Price: $${totalPrice}\n- Estimated Delivery: ${totalDaysMin}-${totalDaysMax} Days${addOnString}\n\nLet's coordinate on this timeline.`;
+            contactMessage.value = `Estimated Project Protocol:\n- Scope: ${projectScopeLabel}\n- Pages: ${pages} ${pages == 1 ? 'page' : 'pages'}\n- Estimated Price: ₹${formattedPrice}\n- Estimated Delivery: ${totalDaysMin}-${totalDaysMax} Days${addOnString}\n\nLet's coordinate on this timeline.`;
             
             // Scroll to form
             document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
