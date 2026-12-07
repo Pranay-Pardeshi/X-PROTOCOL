@@ -480,34 +480,60 @@ function initContactForm() {
     const notification = document.getElementById('form-notification');
     const submitBtn = document.getElementById('form-submit');
 
-    if (!form || !notification) return;
+    if (!form || !notification || !submitBtn) return;
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
         e.preventDefault();
 
-        // Loading text
         const originalText = submitBtn.textContent;
-        submitBtn.textContent = 'Transmitting...';
+        submitBtn.textContent = 'Sending...';
         submitBtn.disabled = true;
 
-        const name = document.getElementById('form-name').value;
+        const name = document.getElementById('form-name').value.trim();
+        const email = document.getElementById('form-email').value.trim();
+        const projectType = document.getElementById('form-type').value;
+        const message = document.getElementById('form-message').value.trim();
 
-        // Simulate secure API dispatch
-        setTimeout(() => {
+        try {
+            const response = await fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    access_key: '2d1a459f-2257-41b8-9cdc-a4ff8f8b4593',
+                    subject: `New Inquiry (${projectType}) — X Protocol Studio`,
+                    from_name: 'X Protocol Studio',
+                    name,
+                    email,
+                    project_type: projectType,
+                    message
+                })
+            });
+
+            const result = await response.json();
+            if (response.ok && result.success) {
+                notification.textContent = `Thank you ${name}, your request has been sent. Pranay & Pritam will reach out shortly.`;
+                notification.className = 'notification success';
+                notification.classList.remove('hidden');
+                form.reset();
+            } else {
+                notification.textContent = result.message || 'Unable to send right now. Please message us on WhatsApp or email.';
+                notification.className = 'notification error';
+                notification.classList.remove('hidden');
+            }
+        } catch {
+            notification.textContent = 'Network error. Please message us on WhatsApp or email hello@xprotocol.studio.';
+            notification.className = 'notification error';
+            notification.classList.remove('hidden');
+        } finally {
             submitBtn.textContent = originalText;
             submitBtn.disabled = false;
-
-            notification.textContent = `Protocol locked. Thank you ${name}, your brief has been submitted. Pranay & Pritam will reach out shortly.`;
-            notification.className = 'notification success';
-            notification.classList.remove('hidden');
-
-            form.reset();
-
-            // Clear notice after 7s
             setTimeout(() => {
                 notification.classList.add('hidden');
             }, 7000);
-        }, 1800);
+        }
     });
 }
 
